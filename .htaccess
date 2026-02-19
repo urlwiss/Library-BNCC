@@ -1,0 +1,15 @@
+Options -Indexes
+ServerSignature Off
+
+<FilesMatch "\.(sql|md|log)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /library-system/
+</IfModule>
+
+php_value session.cookie_httponly 1
+php_value session.use_strict_mode 1
